@@ -1,4 +1,4 @@
-# Egyptian Pharmaceutical Data Pipeline
+# Egyptian Pharmaceutical ETL Pipeline
 
 This project follows **5,000 human pharmaceutical registrations** from the Egyptian Drug Authority’s [Egyptian Drug Database](https://eservices.edaegypt.gov.eg/EDASearch/SearchRegDrugs.aspx) through extraction, validation, Excel search and Power BI reporting.
 
