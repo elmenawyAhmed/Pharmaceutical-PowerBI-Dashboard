@@ -1,33 +1,39 @@
-# تحليل بيانات الأدوية باستخدام Power BI
+# Pharmaceutical Dashboard in Power BI
 
-يعرض التقرير 5,000 سجل في جدول الأدوية، منها 4,990 مفتاح منتج مميز. تظهر 814 ملاحظة جودة تخص 644 مفتاحًا. قد يكون للمنتج أكثر من ملاحظة، لذلك لا يساوي عدد الملاحظات عدد المنتجات التي تحتاج إلى مراجعة.
+Explore **5,000 drug records** representing **4,990 distinct product keys**. The dashboard covers registration, marketing status, active ingredients, company roles, and data quality. The quality review identifies **814 issues across 644 products**. A single product can have several issues.
 
-## ملفات المشروع
+## Project files
 
-- [تقرير Power BI التفاعلي](Pharma.pbix)
-- [ملف Excel الأصلي](Pharmaceutical_PowerBI_Data.xlsx)
-- [ملخص PDF بالرسوم والأرقام](Pharma.pdf)
+- [Interactive Power BI report](Pharma.pbix)
+- [Source Excel workbook](Pharmaceutical_PowerBI_Data.xlsx)
+- [Five-page PDF summary](Pharma.pdf)
 
-## تشغيل التقرير
+## Open and refresh the report
 
-1. نزّل ملفي Power BI وExcel وافتح Pharma.pbix في Power BI Desktop. البيانات المحملة محفوظة داخل التقرير.
-2. لتحديث البيانات على جهاز آخر، اختر Home ثم Transform data ثم Data source settings. حدّد مصدر Excel واضغط Change Source واختر ملف Excel الذي نزّلته.
-3. اختر Close ثم Refresh. احتفظ بأسماء الأوراق والأعمدة كما هي.
+Open `Pharma.pbix` in Power BI Desktop to explore the embedded data. To refresh the report on another computer, download the Excel workbook and follow these steps.
 
-## استخدام الصفحات
+1. Go to **Home > Transform data > Data source settings**.
+2. Select the Excel source, choose **Change Source**, and browse to `Pharmaceutical_PowerBI_Data.xlsx`.
+3. Select **Close**, then **Refresh**. Keep the original worksheet and column names.
 
-| الصفحة | مثال للاستخدام |
-|---|---|
-| Product overview | اختر Marketed من Marketing Status لمعرفة توزيع المنتجات المطروحة حسب الشكل الدوائي ونوع التسجيل. |
-| Ingredients | اختر مادة فعالة لعرض أسماء الأدوية وتركيزاتها. |
-| Companies | اختر Manufacturer لعرض الشركات بدور المصنّع فقط، ثم اختر بلدًا من الرسم. |
-| Quality review | اختر MISSING_MANUFACTURER لعرض السجلات التي ينقصها اسم المصنّع. |
-| Product directory | اختر اسم دواء لمراجعة أرقام التسجيل والشركات المتقدمة وحالة الترخيص. |
+## Explore the dashboard
 
-استخدم رمز الممحاة لإلغاء اختيار الفلتر. اضغط على العمود المحدد مرة أخرى لإلغاء تحديده.
+| Page | What to try |
+| --- | --- |
+| Product overview | Select **Marketed** under **Marketing Status** to compare marketed products by dosage form and registration type. |
+| Ingredients | Select an active ingredient to see drug names and strengths. |
+| Companies | Select **Manufacturer** under **Company Type**, then choose a country in the chart to narrow the company list. |
+| Quality review | Select `MISSING_MANUFACTURER` to find records with no manufacturer listed. |
+| Product directory | Choose a drug name to review registration numbers, applicants, and license status. |
 
-## كيف تُحسب الأرقام؟
+Use the eraser icon to clear a filter. Select a highlighted bar again to clear the chart selection.
 
-يعتمد التقرير على أوراق Drugs وDrug_Ingredients وDrug_Companies وData_Quality. تعرض بطاقات السجلات عدد مفاتيح Product_Key غير الفارغة، بينما تعدّ مؤشرات المنتجات كل مفتاح مرة واحدة داخل الفئة المحددة. قد يظهر المنتج تحت أكثر من شركة أو مادة فعالة. يشمل ملف Excel أوراقًا إضافية للمعاينة والملخص والأخطاء.
+## How to read the numbers
 
-يعرض ملف PDF تحليلًا ثابتًا من نفس البيانات، مع توضيح وحدة العد لكل رسم. يعكس وضع التسويق الحالة المسجلة في الملف وقت إعداده ولا يقيس المبيعات أو التوافر الحالي.
+The report uses four worksheets from the Excel workbook. These are `Drugs`, `Drug_Ingredients`, `Drug_Companies`, and `Data_Quality`. The workbook also includes preview, summary, and error sheets.
+
+- **Record counts** include every row with a nonblank `Product_Key`.
+- **Product counts** count each distinct key once within the selected category. A product can appear under multiple companies or ingredients, so category totals can exceed the overall product count.
+- **Marketing status** reflects the status recorded in the workbook. It does not measure sales or current availability.
+
+The PDF provides a static summary of the same data. Each chart identifies what it counts.
