@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+eda_rebuilt_project/
+build/
+.env
+~$*.xlsx
